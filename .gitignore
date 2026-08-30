@@ -1,0 +1,20 @@
+# Dependencias
+node_modules/
+
+# Builds de Angular
+dist/
+www/
+
+# Capacitor
+android/
+ios/
+capacitor.config.json
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor / SO
+.DS_Store
+.idea/
+.vscode/

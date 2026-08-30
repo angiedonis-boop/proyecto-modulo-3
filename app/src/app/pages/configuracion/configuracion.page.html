@@ -1,0 +1,49 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Configuración</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-item-divider>
+    <ion-label color="primary"><strong>Usuario</strong></ion-label>
+  </ion-item-divider>
+
+  <ion-item>
+    <ion-icon name="person" slot="start"></ion-icon>
+    <ion-label>
+      <h2>Nombre de usuario</h2>
+      <p *ngIf="nombreUsuario; else sinNombre">{{ nombreUsuario }}</p>
+      <ng-template #sinNombre><p>Sin definir</p></ng-template>
+    </ion-label>
+  </ion-item>
+
+  <ion-button expand="block" color="primary" (click)="editarUsuario()">
+    <ion-icon name="create" slot="start"></ion-icon>
+    Editar nombre de usuario
+  </ion-button>
+
+  <ion-item-divider class="ion-margin-top">
+    <ion-label color="primary"><strong>Conexión al API</strong></ion-label>
+  </ion-item-divider>
+  <ion-note class="ion-padding-top">
+    Configura aquí la URL base del webservice de Express expuesto por Ngrok
+    (ej: https://xxxx.ngrok.io/api).
+  </ion-note>
+
+  <ion-item>
+    <ion-label position="stacked">URL del API (Ngrok)</ion-label>
+    <ion-input [(ngModel)]="apiUrl" placeholder="https://xxxx.ngrok.io/api"></ion-input>
+  </ion-item>
+
+  <ion-button expand="block" color="success" (click)="guardarApiUrl()">
+    <ion-icon name="save" slot="start"></ion-icon>
+    Guardar URL
+  </ion-button>
+
+  <ion-note *ngIf="mensaje" color="success" class="ion-padding-top">
+    {{ mensaje }}
+  </ion-note>
+
+</ion-content>
